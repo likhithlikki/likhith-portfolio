@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muddada Likhith</title>
+<meta name="description" content="Muddada Likhith, M.Tech student in Microelectronics and VLSI Design at NIT Silchar. Projects in FPGA, Verilog RTL, Vitis HLS and Cadence Virtuoso.">
+<style>:root{color-scheme:light}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column site with a datasheet feel. Hero = name + summary beside a contact card,
+   then a four-cell fact strip, project spec sheets, skills table, education, training. */
+:root {
+  --bg: #F3F3F2;
+  --surface: #FFFFFF;
+  --ink: #1A1A1D;
+  --muted: #5B5B63;
+  --line: #D9D9DC;
+  --accent: #7B2233;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F2E4E7;
+  --copper: #8F5B00;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121214;
+    --surface: #1B1B1F;
+    --ink: #ECECEF;
+    --muted: #A3A3AB;
+    --line: #2E2E34;
+    --accent: #E48C9A;
+    --accent-ink: #1A0A0D;
+    --accent-soft: #2B1D20;
+    --copper: #E0A73F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121214;
+  --surface: #1B1B1F;
+  --ink: #ECECEF;
+  --muted: #A3A3AB;
+  --line: #2E2E34;
+  --accent: #E48C9A;
+  --accent-ink: #1A0A0D;
+  --accent-soft: #2B1D20;
+  --copper: #E0A73F;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 30;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Top bar */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { font-weight: 600; text-decoration: none; letter-spacing: 0.01em; }
+.nav { display: flex; gap: 22px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.nav a { text-decoration: none; color: var(--muted); padding-block: 4px; }
+.nav a:hover { color: var(--accent); }
+@media (max-width: 680px) { .nav a:not(.keep) { display: none; } }
+
+/* Hero */
+.hero { padding-block: 56px 40px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+h1 { font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 24px; text-wrap: balance; }
+.lede { font-size: 1.1rem; max-width: 60ch; margin: 0 0 28px; color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 4px; font-weight: 500; font-size: 0.95rem; text-decoration: none; background: transparent; color: var(--accent); }
+.btn:hover { background: var(--accent-soft); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent); opacity: 0.9; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.contact { padding: 20px 20px 8px; }
+.contact h2 { margin: 0 0 8px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--muted); }
+.crow { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+.crow:first-of-type { border-top: 0; }
+.crow .k { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.crow .v { font-size: 0.95rem; overflow-wrap: anywhere; user-select: all; }
+.crow .a { display: flex; gap: 6px; }
+.mini { font: inherit; font-size: 0.8rem; font-weight: 500; padding: 4px 10px; min-height: 30px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
+.mini:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Fact strip */
+.facts { border-block: 1px solid var(--line); background: var(--surface); }
+.facts .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.fact { padding: 22px 20px 22px 0; }
+.fact + .fact { border-left: 1px solid var(--line); padding-left: 20px; }
+.fact .k { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.fact .v { margin: 0; font-size: 0.95rem; }
+@media (max-width: 700px) {
+  .fact + .fact { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .fact { padding-right: 0; }
+}
+
+/* Sections */
+section.block { padding-block: 64px 8px; scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
+.label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+h2.title { font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 28px; text-wrap: balance; }
+
+/* Projects */
+.project { padding: 28px; margin-bottom: 20px; }
+.ptop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; margin-bottom: 18px; }
+.project h3 { margin: 0; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; text-wrap: balance; }
+.tools { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin: 0; }
+.pcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px; }
+@media (max-width: 800px) { .pcols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .project { padding: 22px 18px; } }
+.sub { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.explain { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.did { margin: 0; padding-left: 1.1em; }
+.did li { margin-bottom: 8px; padding-left: 4px; }
+.did li::marker { color: var(--accent); }
+.did strong { font-weight: 600; }
+.tag-planned { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--copper); border: 1px solid var(--copper); border-radius: 3px; padding: 1px 6px; margin-right: 6px; white-space: nowrap; }
+
+.flow { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.flow li { padding: 14px 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: -1px -1px 0 0; background: var(--bg); min-width: 0; }
+.flow .n { display: block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.flow .t { display: block; font-weight: 600; font-size: 0.92rem; line-height: 1.3; margin-bottom: 4px; }
+.flow .d { display: block; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+.flow li.planned { background: transparent; }
+.flow li.planned .n { color: var(--copper); }
+
+.intro { max-width: 66ch; color: var(--muted); margin: -14px 0 28px; }
+
+/* See more panels */
+.more { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-weight: 500; font-size: 0.93rem; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; font-family: var(--font-mono); font-size: 1.1rem; line-height: 1; }
+.more[open] > summary::after { content: "\2212"; }
+.more > summary:hover { background: var(--accent-soft); }
+.more-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; margin-top: 22px; }
+@media (max-width: 800px) { .more-body { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+.theory { margin: 22px 0 0; padding: 14px 16px; background: var(--accent-soft); border-radius: 4px; font-size: 0.93rem; }
+.theory b { font-weight: 600; color: var(--accent); }
+
+/* Terms and quick answers */
+.plain { margin: 0 0 12px; }
+.more.inline { margin-top: 0; border-top: 0; padding-top: 0; }
+.more.inline > summary { min-height: 36px; font-size: 0.88rem; }
+.terms { margin-top: 18px; }
+.qa { margin: 0; }
+.qa dt { font-weight: 600; margin-top: 12px; font-size: 0.95rem; }
+.qa dt:first-child { margin-top: 0; }
+.qa dd { margin: 2px 0 0; color: var(--muted); font-size: 0.94rem; }
+.term { border-top: 1px solid var(--line); }
+.term:last-child { border-bottom: 1px solid var(--line); }
+.term > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 22px 80px minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding: 12px 0; }
+.term > summary::-webkit-details-marker { display: none; }
+.term > summary::before { content: "+"; font-family: var(--font-mono); color: var(--accent); }
+.term[open] > summary::before { content: "\2212"; }
+.term > summary b { font-family: var(--font-mono); font-weight: 500; font-size: 0.9rem; }
+.term > summary span { color: var(--muted); font-size: 0.94rem; }
+.term > .qa { padding: 0 0 16px 30px; }
+@media (max-width: 560px) {
+  .term > summary { grid-template-columns: 22px minmax(0, 1fr); }
+  .term > summary span { grid-column: 2; }
+  .term > .qa { padding-left: 30px; }
+}
+
+/* Skills */
+.spec { margin: 0; padding: 0; }
+.spec .r { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+.spec .r:last-child { border-bottom: 1px solid var(--line); }
+.spec dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.spec dd { margin: 0; }
+@media (max-width: 600px) { .spec .r { grid-template-columns: minmax(0, 1fr); } }
+
+/* Education and training */
+.rows { margin: 0; padding: 0; list-style: none; }
+.erow { display: grid; grid-template-columns: minmax(0, 1fr) 70px 130px; gap: 8px 20px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.erow:last-child { border-bottom: 1px solid var(--line); }
+.erow .who { font-weight: 600; }
+.erow .what { display: block; font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+.erow .yr, .erow .sc { font-family: var(--font-mono); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.erow .sc { text-align: right; }
+.erow.now { background: var(--accent-soft); padding-inline: 14px; border-radius: 4px; border-top-color: transparent; }
+@media (max-width: 600px) { .erow { grid-template-columns: minmax(0, 1fr) auto; } .erow .who { grid-column: 1 / -1; } .erow .sc { text-align: right; } }
+.trow { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.trow:last-child { border-bottom: 1px solid var(--line); }
+.trow b { font-weight: 600; }
+.trow span.d { color: var(--muted); }
+.cert { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.soft { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
+.soft li { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 5px 12px; font-size: 0.92rem; }
+
+/* Footer */
+footer { margin-top: 72px; border-top: 1px solid var(--line); background: var(--surface); }
+footer .wrap { padding-block: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+footer p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+footer .name { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 36px 32px; }
+}
+@media (max-width: 420px) {
+  .crow { grid-template-columns: minmax(0, 1fr) auto; }
+  .crow .k { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Muddada Likhith</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#training">Training</a>
+      <a class="keep" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">M.Tech, Microelectronics &amp; VLSI Design | NIT Silchar</p>
+      <h1>Muddada Likhith</h1>
+      <p class="lede">Final-year M.Tech student in Microelectronics and VLSI Design (graduating 2027) with hands-on experience in Verilog RTL design, FPGA implementation with Vitis HLS and Vivado, and transistor-level analog and memory design in Cadence Virtuoso (90 nm). Seeking an internship with a core ECE company to build industry experience in VLSI and semiconductor design.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/919014844036" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.linkedin.com/in/likhith-muddada" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/likhithlikki" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <aside class="card contact" id="contact" aria-label="Contact details">
+      <h2>Contact</h2>
+      <div class="crow">
+        <span class="k">Phone</span>
+        <span class="v" id="c-phone">+91-90148 44036</span>
+        <span class="a"><button class="mini" type="button" data-copy="c-phone" data-text="+91 90148 44036">Copy</button></span>
+      </div>
+      <div class="crow">
+        <span class="k">WhatsApp</span>
+        <span class="v">+91-90148 44036</span>
+        <span class="a"><a class="mini" href="https://wa.me/919014844036" target="_blank" rel="noopener">Open</a></span>
+      </div>
+      <div class="crow">
+        <span class="k">Email</span>
+        <span class="v" id="c-mail">likithmuddada@gmail.com</span>
+        <span class="a"><button class="mini" type="button" data-copy="c-mail" data-text="likithmuddada@gmail.com">Copy</button></span>
+      </div>
+      <div class="crow">
+        <span class="k">LinkedIn</span>
+        <span class="v">linkedin.com/in/likhith-muddada</span>
+        <span class="a"><a class="mini" href="https://www.linkedin.com/in/likhith-muddada" target="_blank" rel="noopener">Open</a></span>
+      </div>
+      <div class="crow">
+        <span class="k">GitHub</span>
+        <span class="v">github.com/likhithlikki</span>
+        <span class="a"><a class="mini" href="https://github.com/likhithlikki" target="_blank" rel="noopener">Open</a></span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact">
+        <p class="k">Degree</p>
+        <p class="v">M.Tech, NIT Silchar. Graduating 2027, CGPA 7.50 / 10.</p>
+      </div>
+      <div class="fact">
+        <p class="k">Digital</p>
+        <p class="v">Verilog RTL, Vitis HLS, Vivado. Artix-7 and Zybo Z7020 (Zynq).</p>
+      </div>
+      <div class="fact">
+        <p class="k">Analog and memory</p>
+        <p class="v">Op-amp, bandgap reference and 6T SRAM in Cadence Virtuoso, 90 nm CMOS.</p>
+      </div>
+      <div class="fact">
+        <p class="k">Layout</p>
+        <p class="v">Full-custom layout of the SRAM, verified with DRC and LVS.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block wrap" id="projects">
+    <p class="label">Projects</p>
+    <h2 class="title">Three projects: FPGA hardware and transistor-level circuits</h2>
+    <p class="intro">The first project is digital: a neural network built as a circuit on an FPGA. The other two are analog and memory circuits designed transistor by transistor. Use "See more" under each one for the reasons behind my choices and the problems I worked through.</p>
+
+    <article class="card project">
+      <div class="ptop">
+        <h3>HLS-Based CNN Accelerator for MNIST on Artix-7 FPGA</h3>
+        <p class="tools">Vitis HLS, Xilinx Vivado, Verilog HDL, Artix-7</p>
+      </div>
+      <div class="pcols">
+        <div>
+          <p class="sub">What this is</p>
+          <p class="explain">A CNN is a neural network that classifies images, and MNIST is the standard set of handwritten digits used to test one. High-level synthesis (HLS) turns C++ into hardware logic, so the network runs as a circuit on the FPGA instead of as software on a CPU. An Artix-7 has a fixed number of DSP blocks, so the design has to be shaped to fit that budget.</p>
+        </div>
+        <div>
+          <p class="sub">What I did</p>
+          <ul class="did">
+            <li><strong>Vitis HLS:</strong> Built the MNIST CNN inference in C++ and optimized it (array partitioning, addition trees, sequential convolutions, fabric mapping) to fit the Artix-7 DSP budget; verified by C simulation and co-simulation.</li>
+            <li><strong>Vivado:</strong> Exported the HLS IP, built the block design, ran simulation and implementation, and validated the bitstream on board through a Python UART host.</li>
+            <li><span class="tag-planned">Ongoing</span><strong>Synopsys:</strong> Taking the same design through an ASIC flow (synthesis, floorplanning, placement, CTS, routing, timing and power analysis) and comparing CPU, FPGA and ASIC.</li>
+          </ul>
+        </div>
+      </div>
+      <ol class="flow" aria-label="Design flow of the CNN accelerator">
+        <li><span class="n">Step 1</span><span class="t">C++ model</span><span class="d">MNIST CNN inference in Vitis HLS</span></li>
+        <li><span class="n">Step 2</span><span class="t">Optimize</span><span class="d">Array partitioning, addition trees, sequential convolutions, fabric mapping</span></li>
+        <li><span class="n">Step 3</span><span class="t">Verify</span><span class="d">C simulation and co-simulation</span></li>
+        <li><span class="n">Step 4</span><span class="t">Export IP</span><span class="d">HLS IP into Vivado</span></li>
+        <li><span class="n">Step 5</span><span class="t">Vivado</span><span class="d">Block design, simulation, implementation</span></li>
+        <li><span class="n">Step 6</span><span class="t">On board</span><span class="d">Bitstream validated through a Python UART host</span></li>
+        <li class="planned"><span class="n">Step 7, ongoing</span><span class="t">ASIC flow</span><span class="d">Synopsys: synthesis to power analysis; compare CPU, FPGA and ASIC</span></li>
+      </ol>
+
+      <details class="more">
+        <summary>See more about this project</summary>
+        <div class="more-body">
+          <div>
+            <p class="sub">Why these tools and components</p>
+            <ul class="did">
+              <li><strong>Vitis HLS.</strong> The network is written in C++ and turned into hardware, so a change to a layer can be tried and tested quickly instead of rewriting Verilog by hand.</li>
+              <li><strong>Vivado.</strong> It joins the HLS block with the rest of the design, runs implementation and produces the bitstream for the board.</li>
+              <li><strong>Artix-7.</strong> An FPGA with a fixed number of DSP blocks, so the design has to be resource-aware from the start.</li>
+              <li><strong>MNIST.</strong> A small, standard digit dataset, which keeps the network simple enough for the chip and the results easy to check.</li>
+              <li><strong>Python UART host.</strong> A simple way to send an input to the board and read the answer back.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="sub">Challenges and how I handled them</p>
+            <ul class="did">
+              <li><strong>Fitting the DSP budget.</strong> The design must fit the DSP blocks the Artix-7 offers. I used array partitioning, addition trees, sequential convolutions and fabric mapping to bring it within that budget.</li>
+              <li><strong>Trusting the result before touching hardware.</strong> C simulation checks the C++ logic, and co-simulation checks the generated hardware against it.</li>
+              <li><strong>Proving it on a real board.</strong> I exported the IP, built the Vivado block design, ran simulation and implementation, then validated the bitstream through a Python UART host.</li>
+              <li><strong>Next stage, ongoing.</strong> The same design is going through a Synopsys ASIC flow, from synthesis to timing and power analysis, to compare CPU, FPGA and ASIC.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="theory"><b>Simple theory.</b> A memory block can give only a few values per clock cycle. Array partitioning splits an array into several pieces, so the hardware can read many values at once and run more multiplications in parallel.</p>
+      </details>
+    </article>
+
+    <article class="card project">
+      <div class="ptop">
+        <h3>CMOS Op-Amp and Bandgap Reference Design</h3>
+        <p class="tools">Cadence Virtuoso, 90 nm CMOS</p>
+      </div>
+      <div class="pcols">
+        <div>
+          <p class="sub">What this is</p>
+          <p class="explain">An operational amplifier boosts small voltage differences, and its quality is judged by gain, bandwidth and phase margin (how stable it stays when feedback is applied). A bandgap reference produces a fixed voltage that barely moves as temperature changes, and analog chips use it as their yardstick.</p>
+        </div>
+        <div>
+          <p class="sub">What I did</p>
+          <ul class="did">
+            <li>Designed a CMOS operational amplifier at transistor level, targeting gain, bandwidth and phase margin.</li>
+            <li>Designed a bandgap voltage reference for a temperature-stable output voltage.</li>
+            <li>Verified the designs using DC, AC, transient and temperature-sweep simulations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="more">
+        <summary>See more about this project</summary>
+        <div class="more-body">
+          <div>
+            <p class="sub">Why these tools and components</p>
+            <ul class="did">
+              <li><strong>Cadence Virtuoso.</strong> The standard tool for drawing transistor-level circuits and simulating them.</li>
+              <li><strong>90 nm CMOS.</strong> A mature process where transistor behavior is well understood, which suits learning analog design.</li>
+              <li><strong>Op-amp and bandgap together.</strong> Both are basic building blocks found in most analog and mixed-signal chips, and bandgap circuits often use an op-amp.</li>
+              <li><strong>Four kinds of simulation.</strong> DC, AC, transient and temperature sweep each check a different part of the specification.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="sub">Challenges and how I handled them</p>
+            <ul class="did">
+              <li><strong>Balancing gain, bandwidth and phase margin.</strong> Improving one usually costs another. I sized the transistors against all three targets and checked them with AC simulation.</li>
+              <li><strong>Keeping the bandgap output steady.</strong> The output has to stay put as temperature changes. A temperature-sweep simulation showed how much it moved.</li>
+              <li><strong>Checking the design from every side.</strong> DC gave the operating points, AC gave gain and phase, and transient showed behavior over time.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="theory"><b>Simple theory.</b> Phase margin tells how far an amplifier is from oscillating when feedback is applied, so more margin means a steadier circuit. A bandgap reference adds one voltage that falls with temperature to another that rises, so the two changes cancel.</p>
+      </details>
+    </article>
+
+    <article class="card project">
+      <div class="ptop">
+        <h3>6T SRAM Cell and Sense Amplifier</h3>
+        <p class="tools">Cadence Virtuoso, 90 nm CMOS</p>
+      </div>
+      <div class="pcols">
+        <div>
+          <p class="sub">What this is</p>
+          <p class="explain">SRAM is the fast on-chip memory used for caches. A 6T cell stores one bit in six transistors, and the sense amplifier detects the small voltage difference on the bit lines when the bit is read. DRC checks the drawn layout against the foundry's rules, and LVS checks that the layout matches the schematic.</p>
+        </div>
+        <div>
+          <p class="sub">What I did</p>
+          <ul class="did">
+            <li>Designed a 6T SRAM bitcell with transistor sizing for read and write stability.</li>
+            <li>Designed a sense amplifier for fast and reliable read operation.</li>
+            <li>Completed full-custom layout with DRC and LVS verification.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="more">
+        <summary>See more about this project</summary>
+        <div class="more-body">
+          <div>
+            <p class="sub">Why these tools and components</p>
+            <ul class="did">
+              <li><strong>6T cell.</strong> The standard SRAM bitcell, the same kind of cell used in processor caches.</li>
+              <li><strong>Sense amplifier.</strong> The signal on the bit lines is very small, and this circuit makes the read fast and reliable.</li>
+              <li><strong>Full-custom layout.</strong> Memory cells are drawn by hand so they stay compact and well matched.</li>
+              <li><strong>DRC and LVS.</strong> DRC confirms the layout follows the fabrication rules, and LVS confirms it matches the schematic.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="sub">Challenges and how I handled them</p>
+            <ul class="did">
+              <li><strong>Read stability against write ability.</strong> The cell must keep its bit during a read and still flip during a write. I sized the transistors to satisfy both.</li>
+              <li><strong>Reading a tiny signal quickly.</strong> I designed a sense amplifier for fast and reliable read operation.</li>
+              <li><strong>Passing the layout checks.</strong> I completed the full-custom layout and verified it with DRC and LVS.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="theory"><b>Simple theory.</b> During a read, the pull-down transistor should be stronger than the access transistor so the stored bit is not disturbed. During a write, the access transistor should be stronger than the pull-up so the new value can win.</p>
+      </details>
+    </article>
+  </section>
+
+  <section class="block wrap" id="skills">
+    <p class="label">Technical skills</p>
+    <h2 class="title">Tools and platforms</h2>
+    <dl class="spec">
+      <div class="r"><dt>Core areas</dt><dd>Digital RTL Design, Analog IC Design, SRAM Design, Full-Custom Layout (DRC/LVS), FPGA Implementation</dd></div>
+      <div class="r"><dt>HDL</dt><dd>Verilog HDL; C/C++ for HLS</dd></div>
+      <div class="r"><dt>EDA tools</dt><dd>Xilinx Vivado, Vitis HLS, Cadence Virtuoso</dd></div>
+      <div class="r"><dt>FPGA boards</dt><dd>Xilinx Artix-7, Zybo Z7020 (Zynq)</dd></div>
+      <div class="r"><dt>Protocols and hardware</dt><dd>
+        <p class="plain">UART, SPI, I2C, GPIO, LoRa; Arduino, ESP32; BRAM</p>
+        <details class="more inline">
+          <summary>See what these mean</summary>
+          <div class="terms"><p class="sub">Tap a term for quick answers</p>
+<details class="term"><summary><b>UART</b><span>A two-wire serial link that sends bytes between two devices without a shared clock.</span></summary><dl class="qa"><dt>Is it half or full duplex?</dt><dd>Full duplex. It has separate transmit (TX) and receive (RX) lines, so both sides can send at the same time.</dd><dt>Does it have a clock?</dt><dd>No. Both sides must be set to the same baud rate, or the bytes come out garbled.</dd><dt>How many devices can it connect?</dt><dd>Two, one at each end.</dd><dt>Where did I use it?</dt><dd>The CNN design was validated on the board through a Python UART host.</dd></dl></details>
+<details class="term"><summary><b>SPI</b><span>A fast serial bus where one main device clocks data to and from nearby chips.</span></summary><dl class="qa"><dt>Is it half or full duplex?</dt><dd>Full duplex. Data goes out on one line (MOSI) and comes in on another (MISO) on every clock pulse.</dd><dt>What wires does it use?</dt><dd>A clock (SCLK), MOSI, MISO, and one chip-select line (CS) for each device.</dd><dt>Why is it fast?</dt><dd>The main device supplies the clock, so the link can run at many megahertz.</dd><dt>How does it pick a device?</dt><dd>The main device pulls that device's chip-select line low.</dd></dl></details>
+<details class="term"><summary><b>I2C</b><span>A two-wire bus that many chips share, each picked by its own address.</span></summary><dl class="qa"><dt>Is it half or full duplex?</dt><dd>Half duplex. There is one data line (SDA), so data moves in one direction at a time.</dd><dt>What wires does it use?</dt><dd>SDA for data and SCL for the clock, shared by every chip on the bus.</dd><dt>How does it pick a device?</dt><dd>The main device sends an address first, and only the chip with that address answers.</dd><dt>How fast is it?</dt><dd>Usually 100 kHz or 400 kHz, slower than SPI. It also needs pull-up resistors on both lines.</dd></dl></details>
+<details class="term"><summary><b>GPIO</b><span>General-purpose pins that a chip can switch on and off or read as inputs.</span></summary><dl class="qa"><dt>Is it analog or digital?</dt><dd>Digital. A pin is high (1) or low (0). High is typically 3.3 V or 5 V, depending on the chip.</dd><dt>What can a pin do?</dt><dd>As an input it reads a button or sensor. As an output it can light an LED or switch a driver.</dd><dt>Can it drive a motor directly?</dt><dd>No. A pin supplies only a small current, so a motor or relay needs a transistor or driver.</dd></dl></details>
+<details class="term"><summary><b>LoRa</b><span>A long-range, low-power radio for sending small amounts of data.</span></summary><dl class="qa"><dt>Is it half or full duplex?</dt><dd>Half duplex. The radio either sends or listens at any one moment.</dd><dt>What frequency does it use?</dt><dd>Sub-GHz radio bands. Many modules, like the Ra-02, work around 433 MHz. The allowed bands depend on the country.</dd><dt>Why long range but slow?</dt><dd>Sending slowly lets the receiver pick a weak signal out of the noise. It reaches kilometres in open space but carries only small amounts of data.</dd><dt>How does it connect to a microcontroller?</dt><dd>Usually over SPI.</dd></dl></details>
+<details class="term"><summary><b>Arduino</b><span>A beginner-friendly microcontroller board for building hardware prototypes quickly.</span></summary><dl class="qa"><dt>What is inside?</dt><dd>A microcontroller, which is a small computer on one chip that runs a program one instruction at a time.</dd><dt>How is it programmed?</dt><dd>In C/C++ using the Arduino IDE.</dd><dt>How is it different from an FPGA?</dt><dd>An Arduino runs software. An FPGA is configured into real hardware circuits whose parts work in parallel.</dd></dl></details>
+<details class="term"><summary><b>ESP32</b><span>A low-cost microcontroller with built-in Wi-Fi and Bluetooth.</span></summary><dl class="qa"><dt>What does it add over a basic Arduino?</dt><dd>It is faster, has more memory, and includes Wi-Fi (2.4 GHz) and Bluetooth, so it suits IoT projects.</dd><dt>What voltage does it use?</dt><dd>3.3 V logic. A 5 V signal needs a level shifter.</dd></dl></details>
+<details class="term"><summary><b>BRAM</b><span>Block RAM, the memory built into an FPGA, used to store data such as a network's weights.</span></summary><dl class="qa"><dt>Where is it?</dt><dd>In dedicated memory blocks inside the FPGA. In an Artix-7 each block holds 36 Kbit.</dd><dt>Why not store data in registers?</dt><dd>A register holds one bit and uses up logic quickly. A BRAM block stores far more in the same area.</dd><dt>Can it be loaded with values?</dt><dd>Yes. It can start with set contents, for example from a .mem file, when the FPGA is configured.</dd><dt>Can two things use it at once?</dt><dd>Yes. It has two ports, so two locations can be accessed at the same time.</dd></dl></details>
+</div>
+        </details>
+      </dd></div>
+    </dl>
+  </section>
+
+  <section class="block wrap" id="education">
+    <p class="label">Education</p>
+    <h2 class="title">Academic record</h2>
+    <ul class="rows">
+      <li class="erow now">
+        <span class="who">National Institute of Technology (NIT) Silchar<span class="what">M.Tech in Microelectronics and VLSI Design</span></span>
+        <span class="yr">2027</span><span class="sc">CGPA 7.50 / 10</span>
+      </li>
+      <li class="erow">
+        <span class="who">Maharaj Vijayaram Gajapathi Raj College of Engineering<span class="what">B.Tech in Electronics and Communication Engineering (ECE)</span></span>
+        <span class="yr">2024</span><span class="sc">CGPA 8.11 / 10</span>
+      </li>
+      <li class="erow">
+        <span class="who">Sri Chaitanya Junior College<span class="what">Intermediate (MPC)</span></span>
+        <span class="yr">2020</span><span class="sc">916 / 1000</span>
+      </li>
+      <li class="erow">
+        <span class="who">Keshava Reddy School<span class="what">SSC</span></span>
+        <span class="yr">2018</span><span class="sc">CGPA 10 / 10</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block wrap" id="training">
+    <p class="label">Internships and training</p>
+    <h2 class="title">Industry exposure</h2>
+    <div>
+      <div class="trow">
+        <div><b>Embedded Systems Workshop, E-Cell IIT Bombay (2023)</b><br><span class="d">Top Performer, Achievement Award</span></div>
+        <span class="cert">Certificate</span>
+      </div>
+      <div class="trow">
+        <div><b>Industrial Training, All India Radio, Visakhapatnam</b><br><span class="d">Radio transmission and RF electronic systems</span></div>
+        <span class="cert">Certificate</span>
+      </div>
+    </div>
+
+    <p class="label" style="margin-top:40px">Soft skills</p>
+    <ul class="soft">
+      <li>Problem Solving</li><li>Critical Thinking</li><li>Quick Learner</li><li>Teamwork</li><li>Adaptability</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="name">Muddada Likhith</span><br>M.Tech, Microelectronics &amp; VLSI Design, NIT Silchar</p>
+    <div class="actions">
+      <a class="btn primary" href="https://wa.me/919014844036" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://www.linkedin.com/in/likhith-muddada" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/likhithlikki" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var src = document.getElementById(btn.getAttribute('data-copy'));
+    var text = btn.getAttribute('data-text') || (src ? src.textContent : '');
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    };
+    var fallback = function () {
+      if (!src) return;
+      var r = document.createRange();
+      r.selectNodeContents(src);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    };
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
