@@ -223,6 +223,7 @@ h2.title { font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15; letter-sp
 .trow span.d { color: var(--muted); }
 .cert { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-weight: 500; font-size: 0.95rem; text-decoration: none; white-space: nowrap; align-self: center; }
 .cert:hover { background: var(--accent-soft); }
+.certs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .soft { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
 .soft li { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 5px 12px; font-size: 1.00rem; }
 
@@ -248,7 +249,7 @@ footer .name { color: var(--ink); font-weight: 600; }
   section.block { padding-block: 44px 4px; }
   .flow { grid-template-columns: minmax(0, 1fr); }
   .trow { flex-direction: column; gap: 10px; }
-  .cert { align-self: flex-start; }
+  .certs { justify-content: flex-start; }
   footer .wrap { flex-direction: column; align-items: stretch; }
   .more > summary { width: 100%; justify-content: space-between; }
 }
@@ -540,11 +541,11 @@ footer .name { color: var(--ink); font-weight: 600; }
     <div>
       <div class="trow">
         <div><b>Embedded Systems Workshop, E-Cell IIT Bombay (2023)</b><br><span class="d">Top Performer, Achievement Award</span></div>
-        <a class="cert" href="certificates/embedded-systems-workshop.pdf" target="_blank" rel="noopener">View certificate</a>
+        <div class="certs"><a class="cert" href="Embedded%20internship%20achievement%20.pdf" target="_blank" rel="noopener">Achievement certificate</a><a class="cert" href="Embbbed%20internship%20participation%20.pdf" target="_blank" rel="noopener">Participation certificate</a></div>
       </div>
       <div class="trow">
         <div><b>Industrial Training, All India Radio, Visakhapatnam</b><br><span class="d">Radio transmission and RF electronic systems</span></div>
-        <a class="cert" href="certificates/all-india-radio-training.pdf" target="_blank" rel="noopener">View certificate</a>
+        <div class="certs"><a class="cert" href="All%20india%20radio%20intenship.pdf" target="_blank" rel="noopener">View certificate</a></div>
       </div>
     </div>
 
